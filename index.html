@@ -132,10 +132,15 @@ body.ready .cutting .cand{animation:lift .6s forwards}
 @keyframes hbt{50%{transform:scale(1.3)}}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  .mus{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--cream);font-size:1.4rem;box-shadow:0 6px 16px rgba(45,58,71,.3);display:grid;place-items:center}
+.mus.on{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body class="loading">
 <canvas id="fx" aria-hidden="true"></canvas>
+  <audio id="lagu" src="lagu.mp3" loop preload="none"></audio>
+<button id="mus" class="mus" aria-label="Putar musik" aria-pressed="false" hidden>♪</button>
 
 <div id="ld" role="status" aria-live="polite">
   <div class="fw" id="fw">
@@ -191,11 +196,11 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   <section class="sg">
     <div class="w"><div class="letter">
       <p class="rv">hey sayangku selamat ulang tahun ❤️</p>
-      <p class="rv">ngga kerasa ya sekarang udah 21 tahun hahaha, makin tua kamu. rasanya baru kemarin aku ngerayain ulang tahun kamu bareng bareng sama zaskia meskipun ketauan (masih malu kalo keinget), time goes by so fast yaa.. maaf ya ulang tahun kamu kali ini aku cuma bisa ngerayain dari jauh, ga bisa ada disana langsung sama kamu buat kasih surprise (sedih sekali but it's okkay).</p>
-      <p class="rv">makasih ya udah selalu sabar ngehadapin semua sifat aku, jadi rumah yang paling nyaman buat aku. makasih udah selalu mau dengerin cerita aku yang kadang ga penting penting banget, dan tetap milih aku sebagai rumah untuk pulang meskipun aku bikin kamu capek terus. aku selalu happy selama bareng kamu, makasih yaa.</p>
-      <p class="rv">you should know that aku selalu bangga sama segala pencapaian kamu sampai di titik ini, aku amaze kamu berani nyoba lagi dan keluar dari zona nyaman kamu.. semoga segala hal yang disertai tujuan baik akan berbuah hasil yang baik juga ya sayangku (aamiin).</p>
-      <p class="rv">21 tahun ini aku doain kamu selalu bahagia dan sehat selalu, pokoknya segala doa baik untuk kamu diumur yang baru bertambah ini.. semoga cita cita kamu tercapai di waktu yang paling pas ya, jangan terlalu keras sama diri sendiri ya sayang.</p>
-      <p class="rv">sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible. iloveeeeyouuuuu ❤️</p>
+      <p class="rv">maaf ya tahun ini aku cuma bisa ngerayain dari jauh, ngga bisa nyamperin kamu buat kasih surprise kecil kecilan. sebagai gantinya aku bikin web kecil ini, semoga kamu suka ya.</p>
+      <p class="rv">makasih udah selalu sabar sama aku, dan selalu jadi tempat pulang yang paling tenang buat aku. makasih juga udah mau selalu dengerin cerita aku, even ceritanya ga penting. bareng kamu, aku selalu ngerasa senang.</p>
+      <p class="rv">aku bangga banget sama kamu, sama semua langkah yang udah kamu ambil sampai sekarang, apalagi waktu kamu berani nyoba lagi. semoga segala doa baik kamu terkabul di waktu yang paling tepat, dan jangan terlalu keras sama diri sendiri, sayang..</p>
+      <p class="rv">biar kamu tetap happy walau kita lagi LDR, aku nyiapin beberapa hal kecil di bawah sini. buka satu-satu ya, jangan buru-buru.</p>
+      <p class="rv">sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible. i love you, Zaki Angga Barokah ❤️</p>
     </div></div>
   </section>
 
@@ -287,7 +292,7 @@ var t=setInterval(function(){
 /* kue: tiup, lalu potong */
 var cake=$('cakew'),bt=$('bt'),hint=$('hint'),st=0;
 function act(){
-  if(st===0){st=1;cake.classList.add('out');burst(innerWidth/2,innerHeight*.4);bt.textContent='Potong kuenya';hint.textContent='Yeay! Sekarang waktunya potong kuenya.'}
+  if(st===0){st=1;ms.hidden=false;mp();cake.classList.add('out');burst(innerWidth/2,innerHeight*.4);bt.textContent='Potong kuenya';hint.textContent='Yeay! Sekarang waktunya potong kuenya.'}
   else if(st===1){st=2;bt.disabled=true;cake.classList.add('cutting');
     setTimeout(function(){cake.classList.add('cut')},700);
     setTimeout(function(){bt.style.display='none';hint.textContent='Suapan pertama buat kamu, ketuk irisannya.';$('rest').hidden=false;$('dn').hidden=false;burst(innerWidth/2,innerHeight*.5,90)},1900)}
@@ -340,6 +345,10 @@ $('hb').onclick=function(){hc++;var s=$('hs');s.classList.remove('hug');void s.g
   for(var i=0;i<4;i++)(function(i){setTimeout(function(){var h=document.createElement('span');h.className='fh2';h.textContent='♥';h.style.left=(30+Math.random()*40)+'%';h.style.color=cs[i%3];h.onanimationend=function(){h.remove()};$('hw').appendChild(h)},i*110)})(i)};
 /* penutup */
 $('rs').onclick=function(){scrollTo({top:0});setTimeout(function(){location.reload()},400)};
+  var lg=$('lagu'),ms=$('mus');lg.volume=.6;
+function mp(){lg.play().then(function(){ms.classList.add('on');ms.setAttribute('aria-pressed','true');ms.setAttribute('aria-label','Jeda musik')}).catch(function(){})}
+function mz(){lg.pause();ms.classList.remove('on');ms.setAttribute('aria-pressed','false');ms.setAttribute('aria-label','Putar musik')}
+ms.onclick=function(){lg.paused?mp():mz()};
 })();
 </script>
 </body>
