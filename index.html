@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Selamat ulang tahun, sayangku</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF7E6;--blush:#F7C8D3;--rose:#B46A72;--rosedk:#8E4A52;--sage:#A8B58A;--mist:#A9B7C6;--ink:#2D3A47;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+body.loading{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:4px;border-radius:12px}
+.btn{background:var(--ink);color:var(--cream);font-weight:800;font-size:1.05rem;padding:13px 28px;border-radius:999px;transition:transform .15s}
+.btn:active{transform:scale(.94)}
+.btn[disabled]{opacity:.55;cursor:default}
+section{padding:56px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.sg{background:var(--sage)}
+.w{width:100%;max-width:420px}
+h1,h2{font-weight:800;margin:0;letter-spacing:-.02em;line-height:1.1}
+h1{font-size:clamp(2.3rem,9vw,3.4rem)}h2{font-size:1.9rem}
+.sub{font-family:Caveat,cursive;font-weight:700;font-size:1.7rem;color:var(--rose);margin:0}
+.sg .sub{color:var(--ink)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* loading */
+#ld{position:fixed;inset:0;z-index:40;background:var(--sage);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;transition:opacity .6s}
+#ld.gone{opacity:0;pointer-events:none}
+.fw{position:relative;width:150px}
+.fw.tap{animation:wig .35s}
+.face{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;border:6px solid var(--cream);box-shadow:0 10px 26px rgba(45,58,71,.25);overflow:hidden;background:var(--blush);font-size:4rem;animation:bnc .7s ease-in-out infinite alternate}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.face.pop{animation:none;transform:scale(0);transition:transform .3s}
+.sh{width:90px;height:12px;margin:14px auto 0;border-radius:50%;background:rgba(45,58,71,.25);animation:shd .7s ease-in-out infinite alternate}
+.fh{position:absolute;top:30px;color:var(--rose);font-size:1.5rem;opacity:0;animation:fl 2.6s ease-out infinite}
+.msg{font-family:Caveat,cursive;font-size:1.8rem;font-weight:700;margin:0;min-height:2.4rem}
+.bar{width:min(300px,80%);height:16px;border-radius:999px;background:var(--cream);border:2px solid var(--cream);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--rose);border-radius:999px;transition:width .2s linear;position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:shn 1s linear infinite}
+.pct{margin:0;font-weight:800}
+#sec{display:none;background:var(--cream);border-radius:14px;padding:14px 18px;max-width:320px;font-family:Caveat,cursive;font-size:1.4rem;line-height:1.3;box-shadow:0 8px 22px rgba(45,58,71,.2)}
+#sec.show{display:block;animation:rise .5s}
+@keyframes bnc{0%{transform:translateY(0) rotate(-6deg)}100%{transform:translateY(-26px) rotate(6deg)}}
+@keyframes shd{0%{transform:scaleX(1);opacity:.3}100%{transform:scaleX(.6);opacity:.12}}
+@keyframes wig{25%{transform:rotate(-8deg) scale(1.06)}75%{transform:rotate(8deg) scale(1.06)}}
+@keyframes fl{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px) scale(1.1)}}
+@keyframes shn{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* kue */
+.cw{width:min(320px,86%)}
+.cw svg{width:100%;height:auto;display:block;overflow:visible}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flk .5s ease-in-out infinite alternate;transition:opacity .4s}
+.out .flame{opacity:0;animation:none}
+.tier,.cand{opacity:0}
+body.ready .tier{animation:tin .7s cubic-bezier(.2,1.3,.4,1) forwards}
+body.ready .t2{animation-delay:.3s}body.ready .t3{animation-delay:.6s}
+body.ready .cand{animation:tin .7s .95s forwards}
+body.ready .cutting .cand{animation:lift .6s forwards}
+#plate{opacity:0;transition:opacity .4s}
+.cutting #plate{opacity:1}
+#notch{opacity:0}.cut #notch{opacity:1}
+#cutl{stroke-dasharray:240;stroke-dashoffset:240;opacity:0}
+.cutting #cutl{animation:cl .7s forwards}
+#slice{opacity:0;cursor:pointer}
+.cut #slice{animation:land 1.1s forwards}
+#sl2{transform-box:fill-box;transform-origin:50% 100%}
+#sl2.wg{animation:wg .5s}
+.dn{font-family:Caveat,cursive;font-size:1.7rem;font-weight:700;color:var(--rosedk);margin:0;animation:bob 1.2s ease-in-out infinite}
+@keyframes flk{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.12,.9) rotate(3deg)}}
+@keyframes tin{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes lift{to{opacity:0;transform:translateY(-40px)}}
+@keyframes cl{0%{stroke-dashoffset:240;opacity:1}80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes land{0%{opacity:0;transform:translate(214px,172px)}15%{opacity:1;transform:translate(214px,172px)}60%{transform:translate(110px,300px)}78%{transform:translate(100px,318px)}90%{transform:translate(100px,332px)}100%{opacity:1;transform:translate(100px,326px)}}
+@keyframes wg{25%{transform:rotate(-10deg) scale(1.1)}75%{transform:rotate(10deg) scale(1.1)}}
+@keyframes bob{50%{transform:translateY(8px)}}
+/* surat */
+.letter{background:var(--blush);border-radius:8px;padding:28px 24px;box-shadow:0 10px 30px rgba(45,58,71,.2);transform:rotate(-.6deg);text-align:left}
+.letter p{font-family:Caveat,cursive;font-weight:500;font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.letter p:last-child{margin:0}
+/* toples */
+.jarb{display:block;margin:0 auto;width:min(190px,56%)}
+.jarb.shake{animation:shk .5s}
+#note{min-height:110px;width:100%;max-width:440px}
+.paper{background:var(--blush);border-radius:4px;padding:22px 22px 18px;box-shadow:0 8px 22px rgba(45,58,71,.22);transform:rotate(1deg);animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+.paper p{font-family:Caveat,cursive;font-weight:500;font-size:1.55rem;line-height:1.4;margin:0}
+.cnt{margin-top:10px;font-size:.95rem}
+@keyframes shk{20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(-60px) scale(.3) rotate(-20deg)}to{opacity:1;transform:rotate(1deg)}}
+/* kupon */
+.tks{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px}
+.tk{position:relative;display:flex;align-items:center;justify-content:space-between;text-align:left;min-height:62px;padding:8px 18px;background:var(--blush);border:2px dashed var(--rose);border-radius:10px;transition:transform .2s}
+.tk:nth-child(even){background:var(--cream)}
+.tk:hover{transform:rotate(-1.2deg) scale(1.02)}
+.tk::before,.tk::after{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--sage)}
+.tk::before{left:-10px}.tk::after{right:-10px}
+.tk span{max-width:66%;font-weight:800;line-height:1.3}
+.tk.on span{opacity:.6}
+.st{position:absolute;right:16px;top:50%;border:3px solid var(--rosedk);color:var(--rosedk);border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:800;opacity:0;transform:translateY(-50%) rotate(-8deg) scale(2.4)}
+.on .st{animation:stp .45s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes stp{to{opacity:1;transform:translateY(-50%) rotate(-8deg) scale(1)}}
+/* game */
+.gw{position:relative;width:100%;max-width:360px}
+#gc{display:block;width:100%;aspect-ratio:360/420;background:var(--cream);border-radius:16px;touch-action:pan-y}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:rgba(255,247,230,.93);border-radius:16px;text-align:center;font-weight:500}
+.ov p{margin:0;font-size:1.15rem}
+.sc{font-weight:800;font-size:1.2rem;margin:0}
+/* peluk */
+.hw{position:relative;width:min(280px,80%)}
+.hw svg{width:100%;height:auto;display:block;overflow:visible}
+#hl,#hr{transform-box:fill-box;transform-origin:50% 50%}
+.hug #hl{animation:hl .8s}.hug #hr{animation:hr .8s}
+@keyframes hl{40%,70%{transform:translateX(16px) rotate(5deg)}}
+@keyframes hr{40%,70%{transform:translateX(-16px) rotate(-5deg)}}
+.fh2{position:absolute;bottom:50%;font-size:1.7rem;pointer-events:none;animation:up 1.6s ease-out forwards}
+@keyframes up{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translateY(-130px) scale(1.2)}}
+#hc.pl{display:inline-block;animation:pl .4s}
+@keyframes pl{50%{transform:scale(1.5)}}
+/* penutup */
+.end{background:var(--cream);border-radius:8px;padding:28px 24px;text-align:left;box-shadow:0 10px 30px rgba(45,58,71,.2)}
+.end p{margin:0;font-family:Caveat,cursive;font-size:1.7rem;line-height:1.35}
+.sign{margin-top:16px!important;text-align:right;font-weight:700;color:var(--rosedk);font-size:1.9rem!important;clip-path:inset(0 100% 0 0)}
+.in .sign{animation:wr 1.6s .5s steps(24) forwards}
+@keyframes wr{to{clip-path:inset(0 0 0 0)}}
+.hb{display:inline-block;animation:hbt 1s ease-in-out infinite}
+@keyframes hbt{50%{transform:scale(1.3)}}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="loading">
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div id="ld" role="status" aria-live="polite">
+  <div class="fw" id="fw">
+    <span class="fh" style="left:-10px">♥</span><span class="fh" style="left:60px;animation-delay:.9s">♥</span><span class="fh" style="right:-8px;animation-delay:1.7s">♥</span>
+    <button class="face" id="face" aria-label="Zaki"><img src="zaki.jpg" alt="Zaki" onerror="this.replaceWith(document.createTextNode('😄'))"></button>
+    <div class="sh"></div>
+  </div>
+  <p class="msg" id="msg">Lagi nyari kue...</p>
+  <div class="bar"><i id="fill"></i></div>
+  <p class="pct" id="pct">0%</p>
+  <div id="sec">Ssst, ini pesan rahasia. Aku nggak bisa ada di sana buat ngerayain kamu, jadi aku bikin web ini dengan sepenuh hati. Semoga kamu suka ya, sayang.</div>
+</div>
+
+<main>
+<section id="s-cake">
+  <h1 class="rv">Selamat ulang tahun, sayangku</h1>
+  <p class="sub rv">yang ke-21, dari aku untuk kamu, sayang</p>
+  <div class="cw" id="cakew">
+    <svg id="cakesvg" viewBox="0 0 300 420" role="img" aria-label="Kue ulang tahun tiga tingkat dengan lilin angka 21">
+      <g id="plate"><ellipse cx="150" cy="394" rx="105" ry="20" fill="#FFF7E6" stroke="#2D3A47" stroke-width="3"/><ellipse cx="150" cy="391" rx="78" ry="12" fill="none" stroke="#B46A72" stroke-width="2" opacity=".6"/></g>
+      <g class="tier t1" stroke="#2D3A47" stroke-width="3" stroke-linejoin="round">
+        <rect x="30" y="242" width="240" height="78" rx="12" fill="#A8B58A"/>
+        <path d="M30 262q15 18 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0v-8a12 12 0 0 0-12-12H42a12 12 0 0 0-12 12z" fill="#FFF7E6"/>
+        <g fill="#F7C8D3" stroke-width="2"><ellipse cx="80" cy="296" rx="12" ry="6" transform="rotate(-25 80 296)"/><ellipse cx="220" cy="296" rx="12" ry="6" transform="rotate(25 220 296)"/></g>
+      </g>
+      <g class="tier t2" stroke="#2D3A47" stroke-width="3" stroke-linejoin="round">
+        <rect x="60" y="174" width="180" height="68" rx="12" fill="#F7C8D3"/>
+        <path d="M60 194q15 18 30 0t30 0 30 0 30 0 30 0 30 0v-8a12 12 0 0 0-12-12H72a12 12 0 0 0-12 12z" fill="#FFF7E6"/>
+        <ellipse cx="150" cy="226" rx="10" ry="5" fill="#A8B58A" stroke-width="2"/>
+      </g>
+      <g class="tier t3" stroke="#2D3A47" stroke-width="3" stroke-linejoin="round">
+        <rect x="90" y="114" width="120" height="60" rx="12" fill="#A8B58A"/>
+        <path d="M90 134q15 18 30 0t30 0 30 0 30 0v-8a12 12 0 0 0-12-12H102a12 12 0 0 0-12 12z" fill="#FFF7E6"/>
+      </g>
+      <g id="notch"><rect x="232" y="238" width="44" height="86" fill="#FFF7E6"/><rect x="202" y="171" width="44" height="70" fill="#FFF7E6"/><rect x="172" y="111" width="44" height="62" fill="#FFF7E6"/><path d="M234 242V320M204 175V241M174 115V173" stroke="#2D3A47" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+      <path id="cutl" d="M234 100V330" stroke="#B46A72" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <g class="cand">
+        <g fill="#F7C8D3" stroke="#2D3A47" stroke-width="3" stroke-linejoin="round"><path class="flame" d="M128 14c-9 10-9 18 0 24 9-6 9-14 0-24z"/><path class="flame" d="M172 14c-9 10-9 18 0 24 9-6 9-14 0-24z" style="animation-delay:.2s"/></g>
+        <g font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="88" text-anchor="middle" fill="#F7C8D3" stroke="#2D3A47" stroke-width="4" stroke-linejoin="round"><text x="128" y="110">2</text><text x="172" y="110">1</text></g>
+      </g>
+      <g id="slice"><g id="sl2"><g transform="skewY(-8)" stroke="#2D3A47" stroke-width="2.5" stroke-linejoin="round">
+        <rect x="0" y="0" width="96" height="10" rx="4" fill="#FFF7E6"/><rect x="0" y="10" width="96" height="16" fill="#A8B58A"/><rect x="0" y="26" width="96" height="16" fill="#F7C8D3"/><rect x="0" y="42" width="96" height="16" rx="3" fill="#A8B58A"/>
+        <path transform="translate(36 -16) scale(1)" d="M12 21s-7-4.4-9.5-9C.8 8.6 2.6 4.5 6.5 4.5c2 0 3.5 1.1 5.5 3 2-1.9 3.5-3 5.5-3 3.9 0 5.7 4.1 4 7.5C19 16.6 12 21 12 21z" fill="#F7C8D3" stroke="#B46A72" stroke-width="1.5"/>
+      </g></g></g>
+    </svg>
+  </div>
+  <button class="btn" id="bt">Tiup lilinnya</button>
+  <p id="hint" style="margin:0">Buat permintaan dulu, baru tiup ya.</p>
+  <p class="dn" id="dn" hidden>gulir ke bawah ya ↓</p>
+</section>
+
+<div id="rest" hidden>
+  <section class="sg">
+    <div class="w"><div class="letter">
+      <p class="rv">hey sayangku selamat ulang tahun ❤️</p>
+      <p class="rv">ngga kerasa ya sekarang udah 21 tahun hahaha, makin tua kamu. rasanya baru kemarin aku ngerayain ulang tahun kamu bareng bareng sama zaskia meskipun ketauan (masih malu kalo keinget), time goes by so fast yaa.. maaf ya ulang tahun kamu kali ini aku cuma bisa ngerayain dari jauh, ga bisa ada disana langsung sama kamu buat kasih surprise (sedih sekali but it's okkay).</p>
+      <p class="rv">makasih ya udah selalu sabar ngehadapin semua sifat aku, jadi rumah yang paling nyaman buat aku. makasih udah selalu mau dengerin cerita aku yang kadang ga penting penting banget, dan tetap milih aku sebagai rumah untuk pulang meskipun aku bikin kamu capek terus. aku selalu happy selama bareng kamu, makasih yaa.</p>
+      <p class="rv">you should know that aku selalu bangga sama segala pencapaian kamu sampai di titik ini, aku amaze kamu berani nyoba lagi dan keluar dari zona nyaman kamu.. semoga segala hal yang disertai tujuan baik akan berbuah hasil yang baik juga ya sayangku (aamiin).</p>
+      <p class="rv">21 tahun ini aku doain kamu selalu bahagia dan sehat selalu, pokoknya segala doa baik untuk kamu diumur yang baru bertambah ini.. semoga cita cita kamu tercapai di waktu yang paling pas ya, jangan terlalu keras sama diri sendiri ya sayang.</p>
+      <p class="rv">sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible. iloveeeeyouuuuu ❤️</p>
+    </div></div>
+  </section>
+
+  <section class="sg" style="padding-top:24px">
+    <h2 class="rv">Toples catatan buat kamu</h2>
+    <button class="jarb" id="jar" aria-label="Ambil satu catatan dari toples">
+      <svg viewBox="0 0 200 230" aria-hidden="true">
+        <rect x="62" y="6" width="76" height="26" rx="8" fill="#B46A72"/>
+        <path d="M54 32h92v14c22 8 30 26 30 50v96c0 20-12 32-32 32H56c-20 0-32-12-32-32V96c0-24 8-42 30-50z" fill="#FFF7E6" fill-opacity=".6" stroke="#2D3A47" stroke-opacity=".5" stroke-width="3"/>
+        <g stroke="#2D3A47" stroke-opacity=".3" stroke-width="2"><rect x="48" y="160" width="44" height="30" rx="4" fill="#F7C8D3" transform="rotate(-14 70 175)"/><rect x="98" y="140" width="44" height="30" rx="4" fill="#A8B58A" transform="rotate(10 120 155)"/><rect x="58" y="122" width="44" height="30" rx="4" fill="#A9B7C6" transform="rotate(6 80 137)"/><rect x="104" y="182" width="44" height="30" rx="4" fill="#F7C8D3" transform="rotate(-8 126 197)"/></g>
+      </svg>
+    </button>
+    <button class="btn" id="take">Ambil satu catatan</button>
+    <div id="note" aria-live="polite"></div>
+  </section>
+
+  <section class="sg" style="padding-top:24px">
+    <h2 class="rv">Kupon bayar pas ketemu</h2>
+    <p class="rv" style="margin:0">Ketuk tiket untuk mengklaim, ketuk lagi untuk membatalkan.</p>
+    <div class="tks rv">
+      <button class="tk" aria-pressed="false"><span>Peluk yang lama</span><b class="st">sudah diklaim</b></button>
+      <button class="tk" aria-pressed="false"><span>Photobooth bareng</span><b class="st">sudah diklaim</b></button>
+      <button class="tk" aria-pressed="false"><span>Pergi ke kebun binatang</span><b class="st">sudah diklaim</b></button>
+      <button class="tk" aria-pressed="false"><span>Cari makanan viral</span><b class="st">sudah diklaim</b></button>
+      <button class="tk" aria-pressed="false"><span>Boleh minta satu permintaan apa saja, dengan syarat masih masuk akal 😄</span><b class="st">sudah diklaim</b></button>
+    </div>
+  </section>
+
+  <section class="sg" style="padding-top:24px">
+    <h2 class="rv">Tangkap hatinya</h2>
+    <p class="sc">Skor: <span id="sc">0</span> dari 10</p>
+    <div class="gw">
+      <canvas id="gc" aria-label="Permainan menangkap hati dan kue"></canvas>
+      <div class="ov" id="ov"><p id="ot">Geser keranjangnya (jari, mouse, atau tombol panah) untuk menangkap 10 hati dan kue.</p><button class="btn" id="gs">Mulai main</button></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="rv">Peluk virtual</h2>
+    <div class="hw" id="hw">
+      <svg id="hs" viewBox="0 0 280 230" role="img" aria-label="Dua bulatan lucu yang saling berpelukan">
+        <g id="hl"><circle cx="105" cy="130" r="56" fill="#F7C8D3" stroke="#B46A72" stroke-width="3"/>
+          <g fill="none" stroke="#2D3A47" stroke-width="3" stroke-linecap="round"><path d="M76 122q6-8 12 0M96 122q6-8 12 0M84 140q10 10 20 0"/></g>
+          <g fill="#B46A72" fill-opacity=".35"><circle cx="72" cy="138" r="6"/><circle cx="116" cy="138" r="6"/></g>
+          <path d="M118 172q32 30 76 6" fill="none" stroke="#B46A72" stroke-width="9" stroke-linecap="round"/></g>
+        <g id="hr"><circle cx="175" cy="130" r="56" fill="#A8B58A" stroke="#2D3A47" stroke-width="3"/>
+          <g fill="none" stroke="#2D3A47" stroke-width="3" stroke-linecap="round"><path d="M168 122q6-8 12 0M188 122q6-8 12 0M176 140q10 10 20 0"/></g>
+          <g fill="#B46A72" fill-opacity=".35"><circle cx="164" cy="138" r="6"/><circle cx="208" cy="138" r="6"/></g>
+          <path d="M162 172q-32 30 -76 6" fill="none" stroke="#2D3A47" stroke-width="9" stroke-linecap="round"/></g>
+        <g transform="translate(118 10) scale(2.2)"><path d="M12 21s-7-4.4-9.5-9C.8 8.6 2.6 4.5 6.5 4.5c2 0 3.5 1.1 5.5 3 2-1.9 3.5-3 5.5-3 3.9 0 5.7 4.1 4 7.5C19 16.6 12 21 12 21z" fill="#F7C8D3" stroke="#B46A72" stroke-width="1.5"/></g>
+      </svg>
+    </div>
+    <button class="btn" id="hb">Peluk aku</button>
+    <p style="margin:0">pelukan hari ini: <b id="hc">0</b></p>
+  </section>
+
+  <section class="sg">
+    <div class="w"><div class="end rv">
+      <p>Udah sampai ujung nih, capek ya klik-klik terus? hahaha Intinya cuma satu: aku sayang kamu, dan aku nggak sabar buat ketemu. Selamat ulang tahun yang ke-21, sayang.</p>
+      <p class="sign">with love, lilie <span class="hb">♥</span></p>
+    </div></div>
+    <button class="btn" id="rs">Baca dari awal lagi</button>
+  </section>
+</div>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var C=['#F7C8D3','#B46A72','#A8B58A','#A9B7C6'];
+/* confetti */
+var cv=$('fx'),cx=cv.getContext('2d'),P=[],D=window.devicePixelRatio||1;
+function rs(){cv.width=innerWidth*D;cv.height=innerHeight*D}rs();addEventListener('resize',rs);
+function burst(x,y,n){n=R?24:(n||150);var was=P.length;for(var i=0;i<n;i++)P.push({x:x,y:y,vx:(Math.random()-.5)*14,vy:-Math.random()*14-3,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:C[i%4],l:1});if(!was)lp()}
+function lp(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(function(p){return p.l>0&&p.y<innerHeight+30});P.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;p.l-=.004;cx.save();cx.translate(p.x*D,p.y*D);cx.rotate(p.r);cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.fillRect(-p.s*D/2,-p.s*D/4,p.s*D,p.s*D/2);cx.restore()});if(P.length)requestAnimationFrame(lp);else cx.clearRect(0,0,cv.width,cv.height)}
+/* muncul saat di-scroll */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+/* loading */
+var tx=['Lagi nyari kue...','Nyiapin kejutan...','Nyusun surat buat kamu...','Hampir selesai, jangan ngintip ya'],p=0,taps=0,hold=0,face=$('face'),fw=$('fw');
+face.onclick=function(){fw.classList.remove('tap');void fw.offsetWidth;fw.classList.add('tap');if(++taps===5){$('sec').classList.add('show');hold=Date.now()+7000}};
+var t=setInterval(function(){
+  if(Date.now()<hold)return;
+  p=Math.min(100,p+1+(Math.random()*3|0));$('fill').style.width=p+'%';$('pct').textContent=p+'%';$('msg').textContent=tx[Math.min(3,p/26|0)];
+  if(p>=100){clearInterval(t);var r=face.getBoundingClientRect();face.classList.add('pop');burst(r.left+r.width/2,r.top+r.height/2);
+    setTimeout(function(){$('ld').classList.add('gone');document.body.classList.remove('loading');document.body.classList.add('ready')},500);
+    setTimeout(function(){$('ld').style.display='none'},1200)}
+},R?15:90);
+/* kue: tiup, lalu potong */
+var cake=$('cakew'),bt=$('bt'),hint=$('hint'),st=0;
+function act(){
+  if(st===0){st=1;cake.classList.add('out');burst(innerWidth/2,innerHeight*.4);bt.textContent='Potong kuenya';hint.textContent='Yeay! Sekarang waktunya potong kuenya.'}
+  else if(st===1){st=2;bt.disabled=true;cake.classList.add('cutting');
+    setTimeout(function(){cake.classList.add('cut')},700);
+    setTimeout(function(){bt.style.display='none';hint.textContent='Suapan pertama buat kamu, ketuk irisannya.';$('rest').hidden=false;$('dn').hidden=false;burst(innerWidth/2,innerHeight*.5,90)},1900)}
+}
+bt.onclick=act;$('cakesvg').addEventListener('click',function(){if(st===0)act()});
+$('slice').onclick=function(){if(st!==2)return;hint.textContent='Suapan pertama buat kamu 🍰';var s=$('sl2');s.classList.remove('wg');void s.getBoundingClientRect();s.classList.add('wg')};
+/* toples */
+var N=['aku bangga banget sama kamu, bahkan di hari-hari yang menurutmu biasa aja','makasih ya udah berani nyoba lagi dan nggak nyerah di tengah jalan','kalau lagi capek banget ga usah dipaksain, istirahat sebentar ya','makasih udah jadi orang baik dan sabar selama ini',"you're doing great, sayang. pelan-pelan ya, yang penting jalan terus",'kalau hari kamu berat, tarik napas dulu. kamu nggak harus nyelesain semuanya sekaligus'],dk=[],sh=0,jr=$('jar'),tk=$('take'),nt=$('note');
+function dr(){if(!dk.length){dk=N.map(function(_,i){return i}).sort(function(){return Math.random()-.5});sh=0}
+  var i=dk.pop();sh++;jr.classList.remove('shake');void jr.offsetWidth;jr.classList.add('shake');nt.innerHTML='';
+  var w=document.createElement('div');w.className='paper';var q=document.createElement('p');q.textContent=N[i];w.appendChild(q);nt.appendChild(w);
+  var c=document.createElement('div');c.className='cnt';c.textContent=sh+' dari '+N.length;nt.appendChild(c);tk.textContent=dk.length?'Ambil satu lagi':'Isi ulang toples'}
+jr.onclick=dr;tk.onclick=dr;
+/* kupon */
+var tks=[].slice.call(document.querySelectorAll('.tk')),sv=[];
+try{sv=JSON.parse(localStorage.getItem('kupon-zaki')||'[]')}catch(e){}
+tks.forEach(function(b,i){
+  var on=sv.indexOf(i)>-1;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+  b.onclick=function(){var o=b.classList.toggle('on');b.setAttribute('aria-pressed',o);
+    sv=[];tks.forEach(function(x,j){if(x.classList.contains('on'))sv.push(j)});
+    try{localStorage.setItem('kupon-zaki',JSON.stringify(sv))}catch(e){}
+    if(o){var r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,40)}}
+});
+/* game */
+var gc=$('gc'),g=gc.getContext('2d'),W=360,H=420,K=Math.min(2,D);gc.width=W*K;gc.height=H*K;g.scale(K,K);
+var HP=new Path2D('M12 21s-7-4.4-9.5-9C.8 8.6 2.6 4.5 6.5 4.5c2 0 3.5 1.1 5.5 3 2-1.9 3.5-3 5.5-3 3.9 0 5.7 4.1 4 7.5C19 16.6 12 21 12 21z'),SP=new Path2D('M1 22L23 4v18z');
+var run=false,score=0,bx=W/2,items=[],fl=[],last=0,sp=0;
+function basket(){g.fillStyle='#B46A72';g.strokeStyle='#2D3A47';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(bx-44,H-44);g.lineTo(bx+44,H-44);g.lineTo(bx+32,H-4);g.lineTo(bx-32,H-4);g.closePath();g.fill();g.beginPath();g.moveTo(bx-46,H-44);g.lineTo(bx+46,H-44);g.stroke()}
+function drw(o){g.save();g.translate(o.x,o.y);g.rotate(Math.sin(o.a)*.5);g.scale(1.8,1.8);g.translate(-12,-12);
+  var pa=o.t===1?SP:HP;g.fillStyle=o.t===2?'#FFF7E6':'#F7C8D3';g.strokeStyle=o.t===2?'#2D3A47':'#B46A72';g.lineWidth=1.6;g.fill(pa);g.stroke(pa);g.restore()}
+function add(o){var v=o.t===2?2:1;score+=v;fl.push({x:o.x-8,y:H-60,s:'+'+v,l:1});$('sc').textContent=Math.min(score,10);if(score>=10)win()}
+function win(){run=false;$('ot').textContent='Good job sayang, kamu bisa main game-nya! Sama kayak di dunia nyata, kamu selalu bisa melewati segala hal. ❤️';$('gs').textContent='Main lagi';$('ov').hidden=false;var r=gc.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3)}
+function fr(ts){if(!run)return;var dt=Math.min(40,ts-last)/16.7;last=ts;sp-=dt;
+  if(sp<=0){sp=38+Math.random()*20;var k=Math.random();items.push({x:24+Math.random()*(W-48),y:-20,v:1.6+Math.random()*.9,t:k<.12?2:(k<.55?0:1),a:Math.random()*6,w:(Math.random()-.5)*.05})}
+  g.clearRect(0,0,W,H);
+  items=items.filter(function(o){o.y+=o.v*dt;o.a+=Math.abs(o.w)*dt*6;if(o.y>H-56&&o.y<H-24&&Math.abs(o.x-bx)<46){add(o);return false}return o.y<H+30});
+  items.forEach(drw);
+  fl=fl.filter(function(f){f.y-=.8*dt;f.l-=.02*dt;g.globalAlpha=Math.max(f.l,0);g.fillStyle='#2D3A47';g.font='800 20px Bricolage Grotesque,sans-serif';g.fillText(f.s,f.x,f.y);g.globalAlpha=1;return f.l>0});
+  basket();if(run)requestAnimationFrame(fr)}
+function mv(x){var r=gc.getBoundingClientRect();bx=Math.max(44,Math.min(W-44,(x-r.left)/r.width*W))}
+gc.addEventListener('pointermove',function(e){mv(e.clientX)});gc.addEventListener('pointerdown',function(e){mv(e.clientX)});
+addEventListener('keydown',function(e){if(!run)return;if(e.key==='ArrowLeft'){bx=Math.max(44,bx-26);e.preventDefault()}if(e.key==='ArrowRight'){bx=Math.min(W-44,bx+26);e.preventDefault()}});
+basket();
+$('gs').onclick=function(){score=0;items=[];fl=[];sp=0;$('sc').textContent=0;$('ov').hidden=true;run=true;last=performance.now();requestAnimationFrame(fr)};
+/* peluk */
+var hc=0;
+$('hb').onclick=function(){hc++;var s=$('hs');s.classList.remove('hug');void s.getBoundingClientRect();s.classList.add('hug');
+  var b=$('hc');b.textContent=hc;b.classList.remove('pl');void b.offsetWidth;b.classList.add('pl');
+  var cs=['#B46A72','#A8B58A','#A9B7C6'];
+  for(var i=0;i<4;i++)(function(i){setTimeout(function(){var h=document.createElement('span');h.className='fh2';h.textContent='♥';h.style.left=(30+Math.random()*40)+'%';h.style.color=cs[i%3];h.onanimationend=function(){h.remove()};$('hw').appendChild(h)},i*110)})(i)};
+/* penutup */
+$('rs').onclick=function(){scrollTo({top:0});setTimeout(function(){location.reload()},400)};
+})();
+</script>
+</body>
+</html>
